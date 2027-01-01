@@ -190,3 +190,6 @@ input[type=text],input[type=search],input[type=number],select{width:100%;min-hei
 .sw i{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid rgba(0,0,0,.1)}
 .sw i span{flex:1}
 .sw b{font-size:14px;font-weight:500}
+/* العشري: الزخرفة تفضل ورا الكلام ومتدخلش فيه */
+.hero>*:not(.art){position:relative;z-index:1}
+@media(max-width:700px){.hero .art{opacity:.35}}
