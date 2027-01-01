@@ -165,6 +165,7 @@ function playAyah(s, a, cont) {
   const url = `https://everyayah.com/data/${S.reciter}/${String(s).padStart(3, "0")}${String(a).padStart(3, "0")}.mp3`;
   playing = { s, a, cont };
   P.src = url;
+  setNow(tt(`${Q.surahs[s - 1].n} · آية ${ARQ(a)}`, `Surah ${EN && EN.names ? EN.names[s - 1][0] : s} · ayah ${a}`));
   P.play().then(() => toast(tt(`بيقرأ سورة ${Q.surahs[s - 1].n}، آية ${ARQ(a)}`, `Playing ${s}:${a}`))).catch(() => audioFail());
 }
 function audioFail() { playing = null; toast(tt("التلاوات محتاجة نت، وبتشتغل في النسخة المنشورة بس، مش جوه صفحة Claude", "Recitations need internet and work in the published version, not inside Claude")); }

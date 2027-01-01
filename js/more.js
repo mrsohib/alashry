@@ -109,10 +109,10 @@ VIEWS.radio = async () => {
     const list = (j.radios || []).filter((x) => typeof x.url === "string" && x.url.startsWith("https://"));
     $("rm").textContent = tt(`${AR(list.length)} إذاعة من موقع mp3quran.net`, `${list.length} stations from mp3quran.net`);
     $("rl").innerHTML = list.map((x, i) => `<button class="item" data-i="${i}"><span class="t"><b>${esc(x.name)}</b></span><span>▷</span></button>`).join("");
-    $("rl").onclick = (e) => { const b = e.target.closest("[data-i]"); if (!b) return; const P = $("player"); playing = null; P.src = list[+b.dataset.i].url; P.play().then(() => toast(tt("بيشتغل…", "Playing…"))).catch(() => toast(tt("الإذاعة دي مش شغالة دلوقتي", "This station isn't playing right now"))); };
+    $("rl").onclick = (e) => { const b = e.target.closest("[data-i]"); if (!b) return; const P = $("player"); playing = null; P.src = list[+b.dataset.i].url; setNow(tt("إذاعة: ", "Radio: ") + list[+b.dataset.i].name); P.play().then(() => toast(tt("بيشتغل…", "Playing…"))).catch(() => toast(tt("الإذاعة دي مش شغالة دلوقتي", "This station isn't playing right now"))); };
   } catch { $("rm").textContent = tt("الإذاعات محتاجة نت، وبتشتغل في النسخة المنشورة بس، مش جوه صفحة Claude.", "Radio needs internet and works in the published version, not inside Claude."); }
   $("rl").insertAdjacentHTML("afterend", `<div class="center" style="margin-top:12px"><button class="btn alt" id="stop">${tt("وقّف الصوت", "Stop audio")}</button></div>`);
-  $("stop").onclick = () => { const P = $("player"); P.pause(); playing = null; };
+  $("stop").onclick = () => auStop();
 };
 
 // ---------- الإعدادات ----------

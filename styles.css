@@ -193,3 +193,12 @@ input[type=text],input[type=search],input[type=number],select{width:100%;min-hei
 /* العشري: الزخرفة تفضل ورا الكلام ومتدخلش فيه */
 .hero>*:not(.art){position:relative;z-index:1}
 @media(max-width:700px){.hero .art{opacity:.35}}
+/* العشري: شريط التلاوة */
+.aubar{position:fixed;z-index:30;inset-inline:10px;bottom:calc(66px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;border-radius:16px;background:var(--main);color:var(--on);box-shadow:0 6px 20px rgba(0,0,0,.2)}
+[dir=rtl] .aubar{padding:6px 14px 6px 8px}
+.aubar .auT{flex:1;font-size:15px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aubar .ico{flex:none;background:rgba(255,255,255,.12)}
+.aubar .ico svg{fill:currentColor;stroke:none}
+body.au-on{padding-bottom:calc(136px + env(safe-area-inset-bottom))}
+body.au-on .toast{bottom:140px}
+@media(min-width:900px){.aubar{bottom:18px;inset-inline-start:110px}body.au-on{padding-bottom:80px}body.au-on .toast{bottom:90px}}
