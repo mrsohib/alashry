@@ -202,7 +202,5 @@ input[type=text],input[type=search],input[type=number],select{width:100%;min-hei
 body.au-on{padding-bottom:calc(136px + env(safe-area-inset-bottom))}
 body.au-on .toast{bottom:140px}
 @media(min-width:900px){.aubar{bottom:18px;inset-inline-start:110px}body.au-on{padding-bottom:80px}body.au-on .toast{bottom:90px}}
-/* العشري: مسافة صغيرة ثابتة بين كلمات سطر المصحف عشان رقم الآية ما يركبش على الكلمة */
-.ln.wl{column-gap:.22em}
 /* العشري: زخرفة رقم الآية أعرض من مكانها، فبناخد لها مسافة على الجنبين */
 .ln .an{padding-inline:.32em}
