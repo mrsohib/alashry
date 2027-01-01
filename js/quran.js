@@ -120,7 +120,7 @@ function fitPage() {
   const lines = [...el.querySelectorAll(".ln.wl")];
   lines.forEach((ln) => ln.classList.remove("short"));
   el.style.fontSize = "30px"; let worst = 1;
-  lines.forEach((ln) => { const w = [...ln.children].reduce((x, c) => x + c.offsetWidth, 0) * 1.04; const r = W / w; if (r < worst) worst = r; });
+  lines.forEach((ln) => { const w = [...ln.children].reduce((x, c) => x + c.offsetWidth, 0) * 1.04 + (ln.children.length - 1) * 0.22 * 30; const r = W / w; if (r < worst) worst = r; });
   el.style.fontSize = Math.max(12, Math.min(56, 30 * worst)) + "px";
   // زي المطبوع: كل السطور متوزّعة على عرض الصفحة، ما عدا صفحتين الفاتحة وأول البقرة وآخر سطر في السورة لو قصير، دول بيتوسّطوا
   const p = +el.dataset.p, nextHead = (PAGES[p] || [])[0]?.[0] === "h" || p === 604;

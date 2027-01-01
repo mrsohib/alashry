@@ -18,7 +18,7 @@ function auDraw() {
   $("auT").textContent = nowLabel;
   const paused = P.paused;
   $("auP").setAttribute("aria-label", paused ? tt("شغّل", "Play") : tt("إيقاف مؤقت", "Pause"));
-  $("auP").innerHTML = paused ? '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>';
+  $("auP").innerHTML = paused ? '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>' : '<svg viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
   $("auS").setAttribute("aria-label", tt("وقّف الصوت", "Stop audio"));
   $("auS").title = $("auS").getAttribute("aria-label"); $("auP").title = $("auP").getAttribute("aria-label");
 }
