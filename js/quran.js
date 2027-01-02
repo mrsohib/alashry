@@ -116,8 +116,10 @@ async function usePageFont(n) {
   } catch (e) { console.error(e); } // لو الخط ما اتحمّلش بيفضل خط حفص بتاع المجمع
 }
 function fitPage() {
-  const el = $("pgT"); if (!el) return; const W = el.clientWidth; if (!W) return;
+  const el = $("pgT"); if (!el) return;
   const lines = [...el.querySelectorAll(".ln.wl")];
+  // عرض السطر الحقيقي من غير الحواف الداخلية للإطار
+  const cs = getComputedStyle(el), W = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); if (!W || W < 0) return;
   lines.forEach((ln) => ln.classList.remove("short"));
   el.style.fontSize = "30px"; let worst = 1;
   const need = (ln) => [...ln.children].reduce((x, c) => x + c.offsetWidth, 0) + (ln.children.length - 1) * parseFloat(getComputedStyle(ln).columnGap || 0);
