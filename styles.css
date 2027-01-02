@@ -208,3 +208,4 @@ body.au-on .toast{bottom:140px}
 @media(min-width:900px){.aubar{bottom:18px;inset-inline-start:110px}body.au-on{padding-bottom:80px}body.au-on .toast{bottom:90px}}
 /* العشري: زخرفة رقم الآية أعرض من مكانها، فبناخد لها مسافة على الجنبين */
 .ln .an{padding-inline:.32em}
+.ln.wl{column-gap:.2em}
