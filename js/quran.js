@@ -132,6 +132,7 @@ function fitPage() {
     const endOfSurah = ln.nextElementSibling ? ln.nextElementSibling.classList.contains("hd") : nextHead;
     if (p <= 2 || (endOfSurah && w < W * 0.8)) ln.classList.add("short");
   });
+  if (/dbg=1/.test(location.search)) { el.classList.add("dbg"); let d = $("dbgOut"); if (!d) { d = document.createElement("pre"); d.id = "dbgOut"; d.style.cssText = "direction:ltr;font:11px monospace;white-space:pre-wrap"; el.after(d); } d.textContent = "W=" + W + " fs=" + el.style.fontSize + "\n" + lines.map((ln) => need(ln).toFixed(1) + "/" + ln.clientWidth + " gap=" + getComputedStyle(ln).columnGap + " [" + [...ln.children].map((c) => c.offsetWidth).join(",") + "]").join("\n"); }
 }
 addEventListener("resize", () => fitPage());
 
