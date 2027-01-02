@@ -210,4 +210,3 @@ body.au-on .toast{bottom:140px}
 .ln .an{padding-inline:.32em}
 .ln.wl{column-gap:.2em}
 .ln.wl>span{flex-shrink:0}
-.dbg .ln.wl>span{outline:1px solid red}
