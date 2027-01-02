@@ -177,7 +177,11 @@ input[type=text],input[type=search],input[type=number],select{width:100%;min-hei
 @media (prefers-reduced-motion:reduce){.splash{transition:none}}
 /* العشري: الإهداء أعلى الرئيسية */
 .ded-top{display:flex;align-items:center;gap:14px;padding:12px 14px;margin:0 0 12px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
-.ded-top img{flex:none;width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--line)}
+.ded-ph{position:relative;flex:none;width:68px;height:68px}
+.ded-top img{display:block;flex:none;width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);box-shadow:0 0 0 3px var(--card),0 0 0 4px var(--line)}
+.ded-top .ph2{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.ded-top .ph2.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.ded-top .ph2{transition:none}}
 .ded-top p{margin:0;font-size:16px;line-height:1.8;color:var(--ink)}
 .ded-top b{color:var(--main2)}
 :root[data-mode=dark] .ded-top b{color:var(--acc2)}

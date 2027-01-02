@@ -7,7 +7,7 @@ VIEWS.home = async () => {
   const hij = new Intl.DateTimeFormat(S.lang === "en" ? "en-u-ca-islamic-umalqura" : "ar-EG-u-ca-islamic-umalqura", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now);
   const due = S.hifz.items.filter((x) => x.due <= ymd()).length;
   const mm = (S.adhkar[27] && S.adhkar[27].d === ymd()) ? Object.keys(S.adhkar[27].n).length : 0;
-  view(`<div class="ded-top"><img src="img/ashry-face.jpg" alt="${tt("الحاج عشري خضراوي", "Al-Hajj Ashry Khadrawy")}" width="68" height="68"><p><b>${esc(DED())}</b>${tt("، اللهم ارحمه واغفر له", ". O Allah, have mercy on him and forgive him.")}</p></div>
+  view(`<div class="ded-top"><span class="ded-ph"><img src="img/ashry-face.jpg" alt="${tt("الحاج عشري خضراوي", "Al-Hajj Ashry Khadrawy")}" width="68" height="68"><img class="ph2" id="dedPh2" src="img/ashry-face-2.jpg" alt="" width="68" height="68"></span><p><b>${esc(DED())}</b>${tt("، اللهم ارحمه واغفر له", ". O Allah, have mercy on him and forgive him.")}</p></div>
   <div class="chips" id="lsw" style="justify-content:center;margin:0 0 10px"><button class="chip" data-l="ar" aria-pressed="${S.lang === "ar"}">العربية</button><button class="chip" data-l="en" aria-pressed="${S.lang === "en"}">English</button></div>
   <div class="hero">${HERO_ART}<div class="when">${esc(hij)}</div>
    ${np ? `<div class="big">${esc(np.name)} ${esc(fmt(np.at))}</div><div>${tt("باقي", "in")} ${left(np.at - now)} · ${esc(cityName())}</div>` : `<div class="big">${tt("العشري", "Al-Ashry")}</div><div>${tt("اختار مدينتك عشان تظهر مواقيت الصلاة", "Choose your city to see prayer times")}</div>`}
@@ -20,6 +20,7 @@ VIEWS.home = async () => {
    <button class="tile" data-go2="hadith"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg><b>${t("hadith")}</b><span>${tt("البخاري ومسلم", "Bukhari & Muslim")}</span></button>
    <button class="tile" data-go2="ramadan"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1110 4a6 6 0 0010 10z"/></svg><b>${tt("رمضان", "Ramadan")}</b><span>${tt("إمساكية وختمة", "Timetable & khatma")}</span></button></div>
   <h2>${tt("آية النهارده", "Verse of the day")}</h2><div class="card" id="ad"><p class="loading">…</p></div>`);
+  clearInterval(window.dedTimer); window.dedTimer = setInterval(() => { const p2 = $("dedPh2"); if (!p2) return clearInterval(window.dedTimer); p2.classList.toggle("on"); }, 10000);
   $("app").onclick = (e) => { const l = e.target.closest("[data-l]"); if (l) return setLang(l.dataset.l); const g = e.target.closest("[data-go2]"); if (g) return go(g.dataset.go2); const d = e.target.closest("[data-dh]"); if (d) go("dhikr", +d.dataset.dh); };
   try {
     await loadQuran(); if (cur !== "home") return;

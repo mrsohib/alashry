@@ -1,6 +1,6 @@
 // العشري: بيخزّن ملفات الابليكيشن على الجهاز عشان يفتح من غير نت بعد أول مرة
-const V = "alashry-v1";
-const SHELL = ["./", "index.html", "styles.css", "manifest.json", "icon.svg", "icon-192.png", "lib/adhan-4.4.6.umd.min.js", "js/splash.js", "js/core.js", "img/ashry-1.jpg", "img/ashry-2.jpg", "img/ashry-face.jpg", "js/quran.js", "js/hadith.js", "js/adhkar.js", "js/prayer.js", "js/hifz.js", "js/more.js", "js/main.js",
+const V = "alashry-v2";
+const SHELL = ["./", "index.html", "styles.css", "manifest.json", "icon.svg", "icon-192.png", "lib/adhan-4.4.6.umd.min.js", "js/splash.js", "js/core.js", "img/ashry-1.jpg", "img/ashry-2.jpg", "img/ashry-face.jpg", "img/ashry-face-2.jpg", "js/quran.js", "js/hadith.js", "js/adhkar.js", "js/prayer.js", "js/hifz.js", "js/more.js", "js/main.js",
   "quran.json", "pages.json", "kfgqpc-hafs.otf", "data/en.json", "data/hisn.json", "data/t/index.json", "data/h/index.json", "data/prophets.json", "data/qduas.json",
   "fonts/changa-arabic-400-normal.woff2", "fonts/changa-arabic-500-normal.woff2", "fonts/changa-arabic-700-normal.woff2", "fonts/changa-latin-400-normal.woff2", "fonts/changa-latin-500-normal.woff2", "fonts/changa-latin-700-normal.woff2"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(V).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
